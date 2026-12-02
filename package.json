@@ -1,0 +1,17 @@
+{
+  "name": "aevumguard-pay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AevumGuard Pay — Confirmation of Payee, Cancellable tUSD8 Escrow & Scoped AI Agent Cards on QDay Aevum (44005).",
+  "scripts": {
+    "install:all": "npm --prefix contracts install && npm --prefix worker install && npm --prefix web install",
+    "test:contracts": "npm --prefix contracts test",
+    "test:worker": "node --experimental-strip-types --test worker/tests/worker.test.mjs",
+    "test": "npm run test:contracts && npm run test:worker",
+    "build": "npm --prefix web run build",
+    "dev": "npm --prefix web run dev",
+    "gen:deployer": "node contracts/scripts/gen-deployer.mjs",
+    "deploy:aevum": "npm --prefix contracts run deploy:aevum",
+    "prove:aevum": "npm --prefix contracts run prove:aevum"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "AevumGuard Pay",
+    "slug": "aevumguard-pay",
+    "owner": "admin.null0",
+    "extra": {
+      "eas": {
+        "projectId": "7157aecc-06d4-4833-aec5-fc240a6f053e"
+      }
+    }
+  }
+}

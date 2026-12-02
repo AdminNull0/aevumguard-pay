@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="AevumGuard Pay logo">
+  <title>AevumGuard Pay</title>
+  <style>
+    .ag-frame { fill: oklch(0.15 0.018 250); stroke: oklch(0.74 0.14 185); }
+    .ag-shield { stroke: oklch(0.74 0.14 185); }
+    .ag-check { stroke: oklch(0.96 0.01 90); }
+    @media (prefers-color-scheme: light) {
+      .ag-frame { fill: oklch(0.97 0.005 90); stroke: oklch(0.55 0.15 190); }
+      .ag-shield { stroke: oklch(0.55 0.15 190); }
+      .ag-check { stroke: oklch(0.20 0.02 250); }
+    }
+  </style>
+  <rect class="ag-frame" x="2" y="2" width="28" height="28" rx="6" stroke-width="1.75" />
+  <path class="ag-shield" d="M16 6.5L23.5 9.5V15.5C23.5 20.2 20.2 23.8 16 25.5C11.8 23.8 8.5 20.2 8.5 15.5V9.5L16 6.5Z" fill="none" stroke-width="1.75" stroke-linejoin="round" />
+  <path class="ag-check" d="M12.5 16L14.9 18.4L19.8 13.4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

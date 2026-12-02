@@ -1,0 +1,36 @@
+:root {
+  color-scheme: dark;
+
+  --ag-surface-canvas: oklch(0.115 0.015 250);
+  --ag-surface-panel: oklch(0.155 0.018 250);
+  --ag-surface-recessed: oklch(0.195 0.018 250);
+
+  --ag-border-subtle: oklch(0.285 0.018 250);
+  --ag-border-strong: oklch(0.41 0.02 250);
+
+  --ag-text-primary: oklch(0.96 0.006 240);
+  --ag-text-secondary: oklch(0.84 0.01 245);
+  --ag-text-muted: oklch(0.64 0.014 245);
+
+  --ag-accent: oklch(0.74 0.14 185);
+  --ag-accent-tint: color-mix(in oklch, var(--ag-accent) 16%, transparent);
+
+  --ag-green: oklch(0.74 0.17 152);
+  --ag-green-tint: color-mix(in oklch, var(--ag-green) 15%, transparent);
+
+  --ag-amber: oklch(0.78 0.16 78);
+  --ag-amber-tint: color-mix(in oklch, var(--ag-amber) 15%, transparent);
+
+  --ag-red: oklch(0.66 0.21 26);
+  --ag-red-tint: color-mix(in oklch, var(--ag-red) 15%, transparent);
+
+  --ag-radius-outer: 0.75rem;
+  --ag-radius-inner: 0.5rem;
+  --ag-header-height: 4.25rem;
+}
+
+@supports (color: color(display-p3 0 0 0)) {
+  :root {
+    --ag-accent: color(display-p3 0.16 0.80 0.75);
+  }
+}

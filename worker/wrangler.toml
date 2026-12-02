@@ -1,0 +1,7 @@
+name = "aevumguard-risk-worker"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+
+[vars]
+AEVUM_RPC_URL = "https://rpc-test.qday.info"
+ALLOWED_ORIGINS = "https://aevumguard-pay.expo.app,https://adminnull0.github.io,http://localhost:5173"

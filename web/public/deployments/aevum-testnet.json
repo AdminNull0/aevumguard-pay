@@ -1,0 +1,49 @@
+{
+  "mode": "testnet",
+  "deployedAt": "2026-12-02T08:57:20.903Z",
+  "gasTierWei": "10000000",
+  "chain": {
+    "chainId": 44005,
+    "name": "QDay Aevum Testnet",
+    "rpcUrl": "https://rpc-test.qday.info",
+    "explorerUrl": "https://explorer-test.qday.info",
+    "faucetUrl": "https://faucet.qday.info/en",
+    "nativeSymbol": "tQDAY"
+  },
+  "contracts": {
+    "tusd8": "0x456569838f1d43009A91ebA4263147Afd7233483",
+    "tusd8Decimals": 6,
+    "vault": "0xEAc397A9399CaA53475eB91f9FAE084F68EF9581",
+    "deployTxHash": "0x3c8040ad46dc557d4a9d8bb23c0aaf3929e33bbf7d1b0b98dcb6fcff7842e399"
+  },
+  "proofs": [
+    {
+      "step": 1,
+      "label": "Register Verified Payee (CoP)",
+      "txHash": "0x760cd5239cac3cff50182f166916b5b9282190ee859052d1423b81724b1bcfd5",
+      "detail": "vendor.aevum bound on-chain"
+    },
+    {
+      "step": 2,
+      "label": "Cancellable Escrow + 1-Click Refund",
+      "txHash": "0xf94bb13768609d801c4cfa8b653bc519c092396d88ca91607f94d022f432f7cf",
+      "escrowTxHash": "0x8a918e46676c21c12dd496d47e1b8648c4200f271483f85f094df8ead0f53ff3",
+      "detail": "Payment #1 cancelled; 0.25 tUSD8 recovered"
+    },
+    {
+      "step": 3,
+      "label": "Scoped AI Agent Payment",
+      "txHash": "0x5e00e079dff979da10d2ec195c3b9decc0e19d9a73401954c18904013d4946e8",
+      "policyTxHash": "0xee98e03222c05ab69d09d443e4994ed00067afd1ee6eb575acafbbb25da07a1d",
+      "detail": "Agent escrowed 0.30 tUSD8 as Payment #2"
+    },
+    {
+      "step": 4,
+      "label": "Verified Settlement + Agent Kill-Switch",
+      "txHash": "0xff190a07eb97a93ff40c2f68b7d4f6da8598341590e0a7b42bb007d348fe3814",
+      "revokeTxHash": "0xd5fbc6498f02600adfda9de023c3c97ff497b4b0b49f571d84d35ed21abeb175",
+      "detail": "Vendor settled 0.30 tUSD8; agent card revoked"
+    }
+  ],
+  "provedAt": "2026-12-02T08:58:39.446Z"
+}
