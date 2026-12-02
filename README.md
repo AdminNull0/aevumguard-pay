@@ -1,10 +1,26 @@
 # AevumGuard Pay
 
+[![Live Console](https://img.shields.io/badge/Live_Console-Expo_Hosting-10b981?style=flat-square)](https://aevumguard-pay.expo.app)
+[![QDay Aevum](https://img.shields.io/badge/QDay_Aevum-Chain_44005-0ea5e9?style=flat-square)](https://explorer-test.qday.info/address/0xEAc397A9399CaA53475eB91f9FAE084F68EF9581)
+[![Solidity](https://img.shields.io/badge/Solidity-0.8.28-363636?style=flat-square)](#architecture)
+[![Tests](https://img.shields.io/badge/Tests-10%2F10_Passing-16a34a?style=flat-square)](#local-verification--reproducible-commands)
+[![AI Pre-Flight](https://img.shields.io/badge/AI_Worker-Cloudflare_Fail--Closed-f59e0b?style=flat-square)](https://aevumguard-risk-worker.admin-null0.workers.dev/api/health)
+[![CI](https://github.com/AdminNull0/aevumguard-pay/actions/workflows/ci.yml/badge.svg)](https://github.com/AdminNull0/aevumguard-pay/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg?style=flat-square)](./LICENSE)
+
 **Confirmation of Payee (CoP), Time-Locked Cancellable `tUSD8` Escrow, Scoped AI Agent Spend Cards & Fail-Closed AI Pre-Flight Screening on QDay Aevum Testnet (`Chain ID 44005`).**
 
-- **Live Production Console (`admin.null0` Expo):** https://aevumguard-pay.expo.app
-- **Live Fail-Closed AI Risk Worker (Cloudflare):** https://aevumguard-risk-worker.admin-null0.workers.dev
-- **Source Repository (`AdminNull0` GitHub):** https://github.com/AdminNull0/aevumguard-pay
+- **Live Production Console (`admin.null0` Expo):** [https://aevumguard-pay.expo.app](https://aevumguard-pay.expo.app)
+- **Live Fail-Closed AI Risk Worker (Cloudflare):** [https://aevumguard-risk-worker.admin-null0.workers.dev](https://aevumguard-risk-worker.admin-null0.workers.dev)
+- **Source Repository (`AdminNull0` GitHub):** [https://github.com/AdminNull0/aevumguard-pay](https://github.com/AdminNull0/aevumguard-pay)
+
+---
+
+## Live Production Console Previews
+
+| Live Aevum `44005` Console & 4-Step Proof Explorer | Fail-Closed AI Pre-Flight Risk Screening | Keyboard-First `⌘K` Command Palette |
+| :---: | :---: | :---: |
+| [![Live Console](./docs/screenshots/01-live-console.png)](https://aevumguard-pay.expo.app) | [![AI Pre-Flight](./docs/screenshots/02-ai-preflight.png)](https://aevumguard-pay.expo.app) | [![Command Palette](./docs/screenshots/03-command-palette.png)](https://aevumguard-pay.expo.app) |
 
 ---
 
@@ -33,6 +49,17 @@
 
 ## Architecture
 
+```mermaid
+flowchart LR
+    U[Treasury Operator / AI Agent] --> W[Web Console: React 19 + Vite 6 + viem]
+    W -->|POST /api/risk-check| CF[Cloudflare Zero-Trust AI Risk Worker]
+    CF -->|Strict Origin + Rate Limit + CoP Override| CF
+    W -->|Signed Tx via QDay Aevum 44005| V[AevumGuardVault.sol]
+    V -->|keccak256 CoP Check| V1[Payee Registry]
+    V -->|Time-Locked tUSD8| V2[Cancellable Escrow & 1-Click Refund]
+    V -->|Per-Tx / 24h Rolling Cap| V3[Scoped AI Agent Card & Kill-Switch]
+```
+
 1. **`contracts/` (`Solidity 0.8.28`, `evmVersion: paris`, Hardhat + Ethers v6)**
    - [`AevumGuardVault.sol`](./contracts/contracts/AevumGuardVault.sol): Enforces Confirmation-of-Payee handle binding (`keccak256(lowercase(handle))`), time-locked cancellable `tUSD8` escrow (`SafeERC20`, strictly `6` decimals), scoped AI agent per-tx + rolling 24h daily limits + instant human kill-switch, bounded view pagination (`<= 50`), and optional EIP-3009 `transferWithAuthorization` hook.
 2. **`worker/` (Cloudflare Zero-Trust AI Pre-Flight Risk BFF)**
@@ -42,7 +69,24 @@
 
 ---
 
+## Repository Structure
+
+```text
+aevumguard-pay/
+├── .github/workflows/ci.yml   # Automated Hardhat + Worker tests & web build
+├── LICENSE                    # MIT License
+├── README.md
+├── docs/screenshots/          # Clean live production console captures
+├── contracts/                 # Solidity 0.8.28 vault, deployment proofs & 6 Hardhat tests
+├── worker/                    # Cloudflare Zero-Trust AI pre-flight worker & 4 unit tests
+└── web/                       # React 19 + Vite 6 + viem treasury console
+```
+
+---
+
 ## Local Verification & Reproducible Commands
+
+Requires **Node.js 22+**.
 
 ```bash
 # Install dependencies across all 3 workspaces
@@ -59,3 +103,7 @@ npm run build
 
 - **Zero runtime mocks:** All network metrics, `tUSD8` supply (`6` decimals), payment state, and AI advisories come from live Aevum RPC (`https://rpc-test.qday.info`) and the fail-closed Cloudflare Worker.
 - **No secrets in source or browser storage:** Private keys reside strictly in gitignored `.env` files for deployment scripts; Worker secrets live in Cloudflare Runtime Secrets; the browser uses no token localStorage.
+
+## License
+
+Released under the [MIT License](./LICENSE).
